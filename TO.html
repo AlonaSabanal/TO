@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Order</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #d0d0d0;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+  }
+
+  .page {
+    background: #fff;
+    width: 620px;
+    padding: 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 75px 1fr 75px;
+    align-items: center;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .header img { width: 68px; height: 68px; object-fit: contain; }
+  .header .bagong img { width: 68px; height: 68px; object-fit: contain; }
+
+  .header-text {
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .header-text .sm { font-size: 9.5px; }
+  .header-text .bureau { font-size: 13.5px; font-weight: bold; }
+  .header-text .regional { font-size: 10px; font-weight: bold; }
+  .header-text .address { font-size: 8.5px; }
+
+  .header-bar {
+    background: #f5c518;
+    height: 6px;
+  }
+
+  /* TITLE */
+  .form-title {
+    text-align: center;
+    margin: 18px 0 6px;
+    letter-spacing: 6px;
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  .form-subtitle {
+    text-align: center;
+    font-size: 11px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  /* FORM FIELDS */
+  .fields {
+    padding: 0 20px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    margin-bottom: 4px;
+    gap: 0 6px;
+    align-items: baseline;
+  }
+
+  .field-row.two-col {
+    grid-template-columns: 170px 1fr 110px 1fr;
+  }
+
+  .field-label {
+    font-weight: bold;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .field-value {
+    font-size: 10.5px;
+    border-bottom: 1px solid #000;
+    padding: 1px 4px;
+    min-height: 16px;
+  }
+
+  .field-value.bold { font-weight: bold; }
+  .field-value.noborder { border-bottom: none; }
+
+  /* CERTIFICATIONS */
+  .certifications {
+    padding: 10px 20px 0;
+  }
+
+  .cert-title { font-weight: bold; font-size: 11px; margin-bottom: 4px; }
+
+  .cert-text {
+    font-size: 10.5px;
+    text-align: justify;
+    line-height: 1.6;
+  }
+
+  /* RECOMMENDED / APPROVED */
+  .rec-approved {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 6px 20px 0;
+    gap: 0 20px;
+  }
+
+  .rec-approved .ra-label { font-size: 10.5px; margin-bottom: 28px; text-align: center; }
+
+  .ra-name { font-weight: bold; font-size: 11px; text-align: center; }
+  .ra-role { font-size: 10px; text-align: center; }
+
+  /* AUTHORIZATION */
+  .auth-section {
+    padding: 10px 20px 0;
+  }
+
+  .auth-title {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+
+  .auth-text {
+    font-size: 10.5px;
+    text-align: justify;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .auth-sig {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-right: 40px;
+  }
+
+  .auth-sig .sig-name { font-weight: bold; font-size: 11px; text-decoration: underline; }
+  .auth-sig .sig-role { font-size: 10px; text-align: center; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 16px;
+    border-top: 1px solid #ccc;
+    padding: 8px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .footer-ref {
+    font-size: 9px;
+    color: #333;
+    align-self: flex-start;
+    margin-right: auto;
+  }
+
+  .footer-quote {
+    font-size: 8px;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .footer-iso {
+    font-size: 7px;
+    text-align: center;
+    border: 1px solid #999;
+    padding: 3px 5px;
+    line-height: 1.4;
+    width: 60px;
+    align-self: flex-start;
+  }
+
+  hr.divider { border: none; border-top: 1px solid #000; margin: 8px 20px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+        <img src="mgb.png" alt="DENR Logo" class="logo-img">
+    <div class="header-text">
+      <p class="sm">Republic of the Philippines</p>
+      <p class="sm">Department of Environment and Natural Resources</p>
+      <p class="bureau">MINES AND GEOSCIENCES BUREAU</p>
+      <p class="regional">Regional Office No. X</p>
+      <p class="address">DENR-X Compound, Puntod, Cagayan de Oro City</p>
+      <p class="address">Telefax Nos. (088) 856-2110;(088) 856-1331; Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ffdeae8e6e0e1bebfcfe2e8eda1e8e0f9a1ffe7">region10@mgb.gov.ph</a></p>
+    </div>
+    <div class="bagong">
+        <img src="bagong pilipinas.png" alt="Bagong Pilipinas Logo" class="logo-img">
+    </div>
+  </div>
+
+  <div class="header-bar"></div>
+
+  <!-- TITLE -->
+  <div class="form-title">T R A V E L &nbsp; O R D E R</div>
+  <div class="form-subtitle">No. 0000-2026</div>
+
+  <!-- FIELDS -->
+  <div class="fields">
+
+    <div class="field-row two-col">
+      <span class="field-label">Name:</span>
+      <span class="field-value bold">GERALD C. BACLAYON</span>
+      <span class="field-label">Date:</span>
+      <span class="field-value">2026-01-27</span>
+    </div>
+
+    <div class="field-row two-col">
+      <span class="field-label">Position:</span>
+      <span class="field-value">Administrative Aide IV (Driver)</span>
+      <span class="field-label">Division/Section:</span>
+      <span class="field-value">GD</span>
+    </div>
+
+    <div class="field-row two-col">
+      <span class="field-label">Departure:</span>
+      <span class="field-value">2026-02-23</span>
+      <span class="field-label">Official Station:</span>
+      <span class="field-value">MGB-X</span>
+    </div>
+
+    <div class="field-row two-col">
+      <span class="field-label">Destination:</span>
+      <span class="field-value">Lantapan, Bukidnon</span>
+      <span class="field-label">Arrival Date:</span>
+      <span class="field-value">2026-02-28</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-label">Purpose of Travel:</span>
+      <span class="field-value">To convey MGB X Personnel re: To conduct Groundwater Resource Assessment.</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-label">Per Diems/Expense Allowed:</span>
+      <span class="field-value">Yes</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-label">Assistance or Laborer Allowed:</span>
+      <span class="field-value">-</span>
+    </div>
+
+    <div class="field-row" style="align-items:flex-end;">
+      <span class="field-label" style="white-space:normal; line-height:1.4;">Appropriations to which travel should be charged:</span>
+      <span class="field-value">A.03.C.3</span>
+    </div>
+
+    <div class="field-row">
+      <span class="field-label">Remarks or Special instructions:</span>
+      <span class="field-value noborder"></span>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- CERTIFICATIONS -->
+  <div class="certifications">
+    <p class="cert-title">Certifications:</p>
+    <p class="cert-text">This is to certify that the travel is necessary and is connected with the function of the official/employee of this Division/Section/Unit.</p>
+  </div>
+
+  <!-- RECOMMENDED / APPROVED -->
+  <div class="rec-approved">
+    <div>
+      <p class="ra-label">Recommended by:</p>
+      <p class="ra-name">JOY CHRISTINE V. ASIS</p>
+      <p class="ra-role">Chief, GD</p>
+    </div>
+    <div>
+      <p class="ra-label">Approved by:</p>
+      <p class="ra-name">RODANTE B. FELINA</p>
+      <p class="ra-role">OIC, Regional Director</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- AUTHORIZATION -->
+  <div class="auth-section">
+    <p class="auth-title">A U T H O R I Z A T I O N</p>
+    <p class="auth-text">I hereby authorize the Accountant to deduct the corresponding amount of the unliquidated cash advance from my succeeding salary for my failure to liquidate this travel within twenty(20) days upon return to my permanent official station pursuant to Commision on Audit(COA) Circular No. 2012-004 dated November 28, 2012.</p>
+    <div class="auth-sig">
+      <p class="sig-name">GERALD C. BACLAYON</p>
+      <p class="sig-role">Official Employee</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-ref">MGB-X-FAD-FO-033</div>
+    <div class="footer-quote">
+      "MINING SHALL BE PRO-PEOPLE AND PRO-ENVIRONMENT<br>
+      IN SUSTAINING WEALTH CREATION AND IMPROVED QUA
